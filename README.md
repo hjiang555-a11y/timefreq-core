@@ -2,30 +2,35 @@
 
 Time-frequency metrology expert harness core.
 
-Sparse fundamental principles + structured corollaries (textbook-level, with applicability conditions). Designed to be queried by a mandatory judgment/alignment step in OpenCode (or similar agents) that steers subsequent generation.
+Sparse fundamental principles + structured corollaries (textbook-level, with applicability conditions). Designed so that a mandatory judgment/alignment step can steer subsequent generation in an agent (OpenCode or similar).
 
-## Design
+## Current Status
 
-- **Principles**: Extremely few irreducible starting points for time-frequency metrology.
-- **Inferences**: Most content. Textbook-level corollaries with clear `derived_from`, applicability conditions, and status.
-- **Semi-deterministic**: Directional papers and domain consensus (can be linked from sci-logic-kb style).
-- **Judgment insertion**: Agent must first align the query to this core; alignment result changes the generation path (strong anchoring / partial / exploratory).
+Task framework and library skeleton initialized. Content to be filled gradually.
+
+## Design Principles
+
+- Extremely few true principles; most knowledge is corollaries with clear applicability conditions and derivation links.
+- Judgment (alignment) is a forced pre-step whose result changes the generation path (strong / partial / exploratory).
+- Library is separate from the workflow; materials can come from sci-core-kb, physics-foundations, sci-logic-kb, but form can be lighter.
+- Strict lifecycle later: establishment, addition, deprecation/failure marking.
 
 ## Structure
 
-- `principles/` — Fundamental principles (very few)
-- `inferences/` — Structured corollaries
+- `principles/` — Few fundamental principles
+- `inferences/` — Textbook-level corollaries
 - `semi/` — Semi-deterministic / directional content
-- `schema/` — Entry format
-- `tools/` — Alignment query tools for agent integration
-- `opencode/` — Example Skills / agents for judgment insertion
+- `schema/` — Entry format examples
+- `opencode/` — Judgment skill and integration notes
+- `TASKS.md` — Gradual construction checklist
 
-## Relation to other repos
+## Next Steps (see TASKS.md)
 
-- Can reference general principles from `sci-core-kb`.
-- Domain-specific content lives here.
-- `sci-logic-kb` remains the broader literature-fact + reasoning layer.
+1. Define entry schema.
+2. Curate first batch of principles and inferences.
+3. Refine judgment logic documentation.
+4. Later: actual OpenCode skill/tool if needed.
 
 ---
 
-*A harness built on this behaves more like a time-frequency expert: it first judges alignment to core principles/corollaries, then generates accordingly.*
+*Harness behaves more like an expert by forcing alignment to core knowledge before generating.*
